@@ -1,0 +1,3 @@
+# Used by larastan (and `vendor/bin/testbench`) to boot an app with Livewire registered.
+providers:
+  - Livewire\LivewireServiceProvider

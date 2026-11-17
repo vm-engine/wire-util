@@ -1,0 +1,12 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 7
+    phpVersion: 80300
+    # PHPStan only analyses a trait inside a class that uses it, so the fixtures (which use all
+    # four) are analysed alongside src.
+    paths:
+        - src
+        - tests/Fixtures
+    tmpDir: build/phpstan
