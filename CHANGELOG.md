@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-08)
+
+### Fixed
+
+- `RemembersQueryParams` reads the `Referer` only on Livewire update requests. On a full page load the `Referer` is the previous page, so a filter in its URL (for example `?search=`) stopped this list from restoring its own remembered value of the same name.
+
 ## 0.1.0 (2026-11-17)
 
 First release: the Livewire and Eloquent traits shared by Synapse, webms and file-manager, as one standalone package.
