@@ -6,6 +6,7 @@ namespace VmEngine\WireUtil;
 
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Livewire\Livewire;
 use TypeError;
 
 /**
@@ -221,7 +222,8 @@ trait RemembersQueryParams
      * Determine which remembered params are present in the current URL query string.
      *
      * Checks the initial request URL first, then falls back to the Referer header
-     * for Livewire AJAX requests.
+     * for Livewire AJAX requests. On a full page load the Referer is the previous
+     * page, so it is never read there.
      *
      * @param  array<int, string>  $params
      * @return array<int, string>
@@ -230,7 +232,7 @@ trait RemembersQueryParams
     {
         $queryString = request()->server('QUERY_STRING');
 
-        if (! is_string($queryString) || $queryString === '') {
+        if ((! is_string($queryString) || $queryString === '') && Livewire::isLivewireRequest()) {
             $queryString = parse_url(request()->header('Referer', ''), PHP_URL_QUERY);
         }
 

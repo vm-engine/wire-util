@@ -27,8 +27,15 @@ it('reads the page url from the referer on livewire update requests', function (
     Livewire::test(ListComponent::class)->set('search', 'invoice');
 
     // Components mounted during an update request (lazy, nested) only see the page URL in the Referer.
-    Livewire::withHeaders(['Referer' => 'http://localhost/notes?q=receipt'])->test(ListComponent::class)
-        ->assertSet('search', '');
+    Livewire::withHeaders(['Referer' => 'http://localhost/notes?q=receipt', 'X-Livewire' => '1'])->test(ListComponent::class)
+        ->assertSet('search', 'receipt');
+});
+
+it('ignores the referer on a full page load, where it is the previous page', function (): void {
+    Livewire::test(ListComponent::class)->set('search', 'invoice');
+
+    Livewire::withHeaders(['Referer' => 'http://localhost/other-list?q=receipt'])->test(ListComponent::class)
+        ->assertSet('search', 'invoice');
 });
 
 it('skips a stored value that no longer fits the property type', function (): void {
